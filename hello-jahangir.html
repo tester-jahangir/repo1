@@ -4,26 +4,85 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>হ্যালো জাহাঙ্গীর, হাউ আর ইউ?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;700&display=swap" rel="stylesheet">
   <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
-      margin: 0;
       min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 1rem;
-      box-sizing: border-box;
-      background: #f4f6fb;
-      color: #1f2937;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      overflow: hidden;
       font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif;
+      color: #fff;
       text-align: center;
+      background: linear-gradient(-45deg, #0f172a, #312e81, #6d28d9, #0e7490);
+      background-size: 300% 300%;
+      animation: bg 14s ease infinite;
+    }
+    .blob {
+      position: fixed;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      filter: blur(70px);
+      opacity: .55;
+      animation: float 9s ease-in-out infinite alternate;
+    }
+    .blob.one { background: #ec4899; top: -80px; left: -60px; }
+    .blob.two { background: #22d3ee; bottom: -100px; right: -60px; animation-delay: -4s; }
+    .card {
+      position: relative;
+      width: min(560px, 100%);
+      padding: 52px 32px;
+      border-radius: 28px;
+      background: rgba(255, 255, 255, .1);
+      border: 1px solid rgba(255, 255, 255, .22);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, .35);
+      animation: rise .9s ease both;
+    }
+    .wave {
+      display: inline-block;
+      font-size: 72px;
+      transform-origin: 70% 75%;
+      animation: wave 2.2s ease-in-out infinite;
     }
     h1 {
-      font-size: clamp(1.8rem, 5vw, 3rem);
+      margin-top: 16px;
+      font-size: clamp(2rem, 7vw, 3.2rem);
+      line-height: 1.35;
+    }
+    h1 span {
+      display: block;
+      background: linear-gradient(90deg, #fde68a, #f9a8d4, #a5f3fc);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    p { margin-top: 14px; font-size: 1.15rem; opacity: .85; }
+    @keyframes bg { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+    @keyframes float { to { transform: translate(40px, 50px) scale(1.15); } }
+    @keyframes rise { from { opacity: 0; transform: translateY(30px); } }
+    @keyframes wave {
+      0%, 60%, 100% { transform: rotate(0); }
+      10%, 30% { transform: rotate(16deg); }
+      20%, 40% { transform: rotate(-8deg); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; }
     }
   </style>
 </head>
 <body>
-  <h1>হ্যালো জাহাঙ্গীর, হাউ আর ইউ?</h1>
+  <div class="blob one"></div>
+  <div class="blob two"></div>
+  <main class="card">
+    <div class="wave" aria-hidden="true">👋</div>
+    <h1>হ্যালো জাহাঙ্গীর, <span>হাউ আর ইউ?</span></h1>
+    <p>আপনার দিনটি সুন্দর কাটুক ✨</p>
+  </main>
 </body>
 </html>
